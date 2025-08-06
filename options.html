@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Made this for you</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            color: #ffc8e5;
+            position: relative;
+        }
+
+        #option-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #821D30;
+            overflow: hidden;
+        }
+
+        .inner-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ff97bf;
+            border: 20px solid #fcfcfc;
+            width: 90%;
+            height: 70%;
+            z-index: 20;
+            border-radius: 10px;
+            box-shadow: 
+                8px 8px 0 rgba(0,0,0,0.2),
+                inset 0 0 0 4px #ffcce0,
+                inset 0 0 0 8px #ff97bf;
+            image-rendering: pixelated;
+        }
+
+        .inner-container::before,
+        .inner-container::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+        }
+        .inner-container::before {
+            top: -8px;
+            left: -8px;
+        }
+        .inner-container::after {
+            bottom: -8px;
+            right: -8px;
+        }
+
+        .option-container {
+            position: relative;
+            top: 20%;
+            display: flex;
+            justify-content: space-evenly; 
+            width: 100%; 
+            height: 40%;
+            gap: 10px;
+        }
+
+        .option-container1,
+        .option-container2,
+        .option-container3 {    
+            border: 15px solid #fcfcfc;
+            width: 250px;
+            height: 250px;
+            z-index: 20;
+            box-shadow: 
+                8px 8px 0 rgba(0,0,0,0.2),
+                inset 0 0 0 4px #ffcce0,
+                inset 0 0 0 8px #ff97bf;
+            image-rendering: pixelated;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .option-container1:hover,
+        .option-container2:hover,
+        .option-container3:hover {
+            transform: scale(1.05);
+            z-index: 30;
+            box-shadow: 
+                12px 12px 0 rgba(0,0,0,0.2),
+                inset 0 0 0 6px #ffcce0,
+                inset 0 0 0 12px #ff97bf;
+        }
+
+        .option-container1:active,
+        .option-container2:active,
+        .option-container3:active {
+            transform: scale(1.2);
+            transition: all 0.1s ease;
+        }
+
+        .option-container1.expanded,
+        .option-container2.expanded,
+        .option-container3.expanded {
+            transform: scale(1.5);
+            z-index: 40;
+            width: 350px;
+            height: 350px;
+            transition: all 0.4s ease;
+        }
+
+        .option-container1 {
+            background: url('images/gallery.png') no-repeat center center;
+            background-size: cover;
+            background-color: #ffcce0;
+        }
+        .option-container2 {
+            background: url('images/play.png') no-repeat center center;
+            background-size: cover;
+            background-color: #ffcce0;
+        }
+        .option-container3 {
+            background: url('images/message.png') no-repeat center center;
+            background-size: cover;
+            background-color: #ffcce0;
+        }
+
+        .sparkle-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            background-image: url('images/sparkle.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            animation: falling linear infinite;
+        }
+
+        @keyframes falling {
+            0% {
+                transform: translateY(-10%) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .labels {
+            position: relative;
+            top: 35%;
+            display: flex;
+            justify-content: space-around;
+            width: 90%; 
+            height: 40%;
+            left: 75px;
+            gap: 5px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            color: #821D30;
+        }
+
+        /* GALLERY MODAL STYLES */
+        .gallery-modal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 80%;
+            height: 70%;
+            background: #ff97bf;
+            border: 20px solid #fcfcfc;
+            z-index: 50;
+            box-shadow: 
+                8px 8px 0 rgba(0,0,0,0.2),
+                inset 0 0 0 4px #ffcce0,
+                inset 0 0 0 8px #ff97bf;
+            image-rendering: pixelated;
+            transition: transform 0.3s ease;
+            padding: 20px;
+            box-sizing: border-box;
+            display: none;
+        }
+
+        .gallery-modal.active {
+            transform: translate(-50%, -50%) scale(1);
+            display: block;
+        }
+
+        .gallery-modal::before,
+        .gallery-modal::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+        }
+        .gallery-modal::before {
+            top: -8px;
+            left: -8px;
+        }
+        .gallery-modal::after {
+            bottom: -8px;
+            right: -8px;
+        }
+
+        /* UPDATED GALLERY GRID */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            height: calc(100% - 40px); /* Account for close button */
+            overflow-y: auto; /* Enable vertical scrolling */
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Custom scrollbar to match aesthetic */
+        .gallery-grid::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .gallery-grid::-webkit-scrollbar-track {
+            background: #ff97bf;
+            border-left: 4px solid #fcfcfc;
+        }
+
+        .gallery-grid::-webkit-scrollbar-thumb {
+            background: #821D30;
+            border: 3px solid #fcfcfc;
+        }
+
+        /* FLIPPABLE GALLERY ITEMS (unchanged) */
+        .gallery-item {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        /* FLIPPABLE GALLERY ITEMS */
+        .gallery-item {
+            position: relative;
+            width: 100%;
+            height: 180px; /* Fixed height for grid */
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .gallery-item-front,
+        .gallery-item-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid #fcfcfc;
+            box-sizing: border-box;
+            background: #ffcce0;
+            image-rendering: pixelated;
+        }
+
+        .gallery-item-front {
+            background-size: cover;
+            background-position: center;
+            z-index: 2;
+        }
+
+        .gallery-item-back {
+            background: #821D30;
+            color: #ffcce0;
+            transform: rotateY(180deg);
+            padding: 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            text-align: center;
+            line-height: 1.4;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover {
+            transform: rotateY(180deg);
+        }
+
+        /* Pixel corners for flip cards */
+        .gallery-item-front::before,
+        .gallery-item-front::after,
+        .gallery-item-back::before,
+        .gallery-item-back::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+        }
+
+        .gallery-item-front::before {
+            top: -6px;
+            left: -6px;
+        }
+        .gallery-item-front::after {
+            bottom: -6px;
+            right: -6px;
+        }
+        .gallery-item-back::before {
+            top: -6px;
+            right: -6px;
+        }
+        .gallery-item-back::after {
+            bottom: -6px;
+            left: -6px;
+        }
+
+        .close-gallery {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background: #821D30;
+            border: 4px solid #fcfcfc;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 51;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(130, 29, 48, 0.7);
+            z-index: 40;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* GAME MODAL STYLES */
+        .game-modal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 80%;
+            height: 80%;
+            background: #ff97bf;
+            border: 20px solid #fcfcfc;
+            z-index: 50;
+            box-shadow: 
+                8px 8px 0 rgba(0,0,0,0.2),
+                inset 0 0 0 4px #ffcce0,
+                inset 0 0 0 8px #ff97bf;
+            image-rendering: pixelated;
+            transition: transform 0.3s ease;
+            padding: 20px;
+            box-sizing: border-box;
+            display: none;
+        }
+
+        .game-modal.active {
+            transform: translate(-50%, -50%) scale(1);
+            display: block;
+        }
+
+        /* Pixel corners for modal */
+        .game-modal::before,
+        .game-modal::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+        }
+        .game-modal::before {
+            top: -8px;
+            left: -8px;
+        }
+        .game-modal::after {
+            bottom: -8px;
+            right: -8px;
+        }
+
+        /* Memory Game Grid */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            height: calc(100% - 60px);
+        }
+
+        .memory-card {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+            perspective: 1000px;
+            border: 5px solid #fcfcfc;
+            box-sizing: border-box;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card-front,
+        .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            image-rendering: pixelated;
+        }
+
+        .memory-card-front {
+            background: #821D30;
+            color: #ffcce0;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 25px;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card-back {
+            background: #ffcce0;
+            border: 3px solid #821D30;
+        }
+
+        .memory-card-back::before {
+            content: '?';
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            color: #821D30;
+        }
+
+        .memory-card.matched {
+            animation: bounce 0.5s ease;
+            cursor: default;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            margin-left: 50px;
+            margin-right: 50px;
+            margin-bottom: 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            color: #821D30;
+        }
+
+        .close-game {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 30px;
+            height: 30px;
+            background: #821D30;
+            border: 4px solid #fcfcfc;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 51;
+        }
+
+         /* MESSAGE MODAL STYLES */
+        .message-modal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 80%;
+            height: 90%;
+            background: #ff97bf;
+            border: 20px solid #fcfcfc;
+            z-index: 50;
+            box-shadow: 
+                8px 8px 0 rgba(0,0,0,0.2),
+                inset 0 0 0 4px #ffcce0,
+                inset 0 0 0 8px #ff97bf;
+            image-rendering: pixelated;
+            transition: transform 0.3s ease;
+            padding: 30px;
+            box-sizing: border-box;
+            display: none;
+        }
+
+        .message-modal.active {
+            transform: translate(-50%, -50%) scale(1);
+            display: block;
+        }
+
+        /* Pixel corners */
+        .message-modal::before,
+        .message-modal::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+        }
+        .message-modal::before {
+            top: -8px;
+            left: -8px;
+        }
+        .message-modal::after {
+            bottom: -8px;
+            right: -8px;
+        }
+
+        /* MESSAGE CONTENT STYLES */
+        .message-content {
+        font-family: 'Press Start 2P', cursive;
+        color: #821D30;
+        font-size: 7px;
+        line-height: 0.5;
+        text-align: center;
+        height: 90%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px;
+        overflow-y: auto; /* Keep this for scrolling */
+    }
+
+        .message-content p {
+            margin-bottom: 15px;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Delay each paragraph */
+        .message-content p:nth-child(1) { animation-delay: 0.3s; }
+        .message-content p:nth-child(2) { animation-delay: 0.6s; }
+        .message-content p:nth-child(3) { animation-delay: 0.9s; }
+        /* Continue for all paragraphs */
+
+        .close-message {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background: #821D30;
+            border: 4px solid #fcfcfc;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 51;
+        }
+
+        /* Custom scrollbar */
+        .message-content::-webkit-scrollbar {
+            width: 12px;
+        }
+        .message-content::-webkit-scrollbar-track {
+            background: #ff97bf;
+            border-left: 4px solid #fcfcfc;
+        }
+        .message-content::-webkit-scrollbar-thumb {
+            background: #821D30;
+            border: 3px solid #fcfcfc;
+        }
+
+        /* Exit Button Styles */
+        .exit-button {
+            position: fixed;
+            bottom: 10px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #821D30;
+            border: 8px solid #fcfcfc;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            border-radius: 50%;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .exit-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Love Message Styles */
+        .love-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #821d30;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+            color: #ffcce0;
+            font-size: 32px;
+            text-align: center;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff63b9;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="option-intro">
+        <div class="outer-content">
+            <img src="images/hearts.png" style="position: absolute; width:130px; height: 130px; left: 35px;">
+        </div>
+
+        <div class="sparkle-container">
+            <!-- Sparkles will be added by JavaScript -->
+        </div>
+
+        <div class="inner-container">
+            <div class="option-container">
+                <div class="option-container1"></div>
+                <div class="option-container2"></div>
+                <div class="option-container3"></div>
+            </div>
+            <div class="labels">
+                <h1 class="label1">Gallery</h1>
+                <h1 class="label2">Let's Play</h1>
+                <h1 class="label3">Message</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+    
+    <!-- Gallery Modal -->
+     <div class="gallery-modal">
+        <div class="close-gallery">X</div>
+        <div class="gallery-grid">
+            <!-- Row 1 -->
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery1.png')"></div>
+                <div class="gallery-item-back">Remember this pic? Ito yung unang picture na sinend mo sa akin and ito din yung unang solo pic mo ginawa kong wallpaper ko.</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery2.jpeg')"></div>
+                <div class="gallery-item-back">Napaka-swerte ko na natatanggap mo lahat sa akin, sa buhay na meron ako, sa attitude ko, and sa lahat ng pagkakamali ko. 🌟</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery3.jpeg')"></div>
+                <div class="gallery-item-back">Thank you kasi kahit pagod na pagod ka na is pinipili mo pa din na pagbigyan ako sa lahat ng gusto ko just to make sure na masaya ako. ✨</div>
+            </div>
+            
+            <!-- Row 2 -->
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery4.jpg')"></div>
+                <div class="gallery-item-back">This art? Isa na ito sa treasure ko kasama ng braccelet na binigay mo sa akin, di lang about sa effort mo but maski sa pagdamay sa akin sa mga prayers mo and as a part ng pagbabago mo. I love you more for that. 😊</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery5.jpg')"></div>
+                <div class="gallery-item-back">Thank you kasi pumapayag ka na ayusan kita kahit ayaw mo, it means so much to me and napapasaya mo talaga ako huhu 💕</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery6.jpeg')"></div>
+                <div class="gallery-item-back">This memory helps me realize na kahit anong oras o kahit walang tulog sasama at papayag ka sa mga akit ko sa iyo kahit pabiro lang na akit tinutotoo mo eh HAHAHAHAHAAHA 🥰</div>
+            </div>
+            
+            <!-- Row 3 -->
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery7.jpg')"></div>
+                <div class="gallery-item-back">Thank you for being too patience over me Love love, alam kong super nakakapagod ang attitude ko and thank you di mo ako iniiwan.</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery8.jpg')"></div>
+                <div class="gallery-item-back">Sorry at naasar ako minsan sa mga pang-aasar mo to the point na nasisigawan at natatarayan kita pero hindi yun reason para isipin mo na ayaw ko na makipaglaro at kulitan sa iyo. Over lang talaga sa attitude Love huhu 💖</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery9.jpg')"></div>
+                <div class="gallery-item-back">Gustong-gusto ko kapag kinukuhaan kita ng candid pictures, yung di mo talaga alam. Wala eh kahit di mo ako pansinin, i still admire you that much kahit sa malayuan HHAHAHAHA 🌸</div>
+            </div>
+            
+            <!-- Row 4 -->
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery10.jpg')"></div>
+                <div class="gallery-item-back">Ito yung favorite picture ko HAHAHAHA. Kasi mukha tayong isang pamilya here, na-iimagine ko yung magiging sariling family natin in the future.</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery11.jpeg')"></div>
+                <div class="gallery-item-back">Kapag stress ako lalo na sa acad, lagi kang nandyan to chnage my mood, naalala ko nung sa SAD natin, super kabado ako for the final presentation yet dahil lang sa kuha-kuha ng ganitong mga pic, naalis mo yung kaba ko</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-front" style="background-image: url('images/gallery-folder/gallery12.jpg')"></div>
+                <div class="gallery-item-back">Wala lang pogi mo here, i love you so much Lovee 💞</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+     <div class="game-modal">
+        <div class="close-game">X</div>
+        <div class="game-header">
+            <div class="moves">Moves: 0</div>
+            <div class="pairs">Pairs: 0/6</div>
+        </div>
+        <div class="memory-grid"></div>
+    </div>
+
+     <div class="message-modal">
+        <div class="close-message">X</div>
+        <div class="message-content">
+            <p>My dearest Love love,</p>
+            
+            <p>Ever since na dumating ka, ang daming nagbago sa akin in short ang dami mong nabago sa akin</p>
+            <p>lagi akong nagdadasal dati na kung sino man yung dumating at ibigay ni Lord sa akin sa tamang oras at panahon, buong puso kong tatanggapin</p>
+            <p>hindi ko lang naisip na isa sa mga kaibigan ko ang makakatuluyan ko, knowing i have my rules and boundaries pagdating sa circles ko.</p>
+            
+            <p>❤️ ❤️ ❤️</p>
+            
+            <p>Isa ka sa pinaka-magandang gift ni Lord sa akin, kaya i'm glas na naghintay ako sa tamang time and it's all worth it</p>
+            <p>God knows kung anong type ng tao ang ibibigay nya sa akin, dahil if hindi siguro ikaw yun, may ex na ako ngayon HAAHAHAHA.</p>
+            
+            <p>You became ny treasure kaso wag mo lang iisipin mga attitude moment ko sa iyo kasi baka kwestyunin mo pa if treasure talaga turing ko sa iyo HAHAHA,</p>
+            <p>kahit nasusungitan kita at inaaway kita lagi mong tatandaan na never nagbago ang pagmamahal ko sa iyo, kahit mapagod ako ikaw yung gusto kong pahinga.</p>
+            <p>I'm so sorry at di ko ma-fulfill lahat ng promises ko sa iyo pero one thing that i can ensure you is di kita iiwan</p>
+            <p>I love you so much kaya sabihin mo sa akin lahat ng bumabagabag sa iyo even though ikakasakit ko kasi ayaw kong sarilihin mo lang yan.</p>
+
+            <p>💕 💕 💕</p>
+            
+            <p>I'm so sorry for the way i was, alam kong sobra na para sa iyo lahat but still pinipilit mo</p>
+            <p>di mo man sabihin pero alam ko at ramdam ko, iwas so glad na di ka sumusuko kahit di mo kaya, kahit pinipilit mo nalang.</p>
+
+            <p>Kahit anong mangyari maganda man o masama, always remember na nandito ako lagi for you</p>
+            <p>magbago man lahat sa atin pero yung nararamdaman ko hindi i'll always make sure na kung pano kita minahal nung una ganun din kita mamahalin lagi.</p>
+            
+            <p>Ikaw you favorite kong tao sa buhay ko, thank you so much for keeping up with me lalo na sa lowest point ng buhay ko,</p>
+            <p>and i hope na wag kang magsawang umintindi Love love, i will always do my best para maging maayos na girlfriend and future mo.</p>
+            <p>sisiguraduhin kong ma-heal lahat ng sakit na nararamdaman ko for us to be happy and para di ka na mag-alala sakin lagi.</p>
+            <p>I love you so much, alwayss</p>
+            
+            <p>🥰 🥰 🥰</p>
+            
+            <p>Future asawa mo,</p>
+            <p>Ireyn</p>
+        </div>
+    </div>
+
+    <!-- Exit Button -->
+    <div class="exit-button">EXIT</div>
+
+    <!-- Love Message -->
+    <div class="love-message">
+        <h1>I Love Youuu!</h1>
+    </div>
+</body>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const overlay = document.querySelector('.overlay');
+            // Sparkle creation
+            const container = document.querySelector('.sparkle-container');
+            const sparkleCount = 50;
+
+            function createSparkle() {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                
+                const startPositionX = Math.random() * 100;
+                sparkle.style.left = `${startPositionX}vw`;
+                
+                const duration = 5 + Math.random() * 10;
+                sparkle.style.animationDuration = `${duration}s`;
+                
+                const delay = Math.random() * 5;
+                sparkle.style.animationDelay = `${delay}s`;
+                
+                const size = 10 + Math.random() * 30;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                
+                container.appendChild(sparkle);
+                
+                sparkle.addEventListener('animationend', function() {
+                    sparkle.remove();
+                    createSparkle();
+                });
+            }
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                createSparkle();
+            }
+
+            // Gallery toggle functionality
+            const galleryOption = document.querySelector('.option-container1');
+            const galleryModal = document.querySelector('.gallery-modal');
+            const closeGallery = document.querySelector('.close-gallery');
+
+            galleryOption.addEventListener('click', function() {
+                galleryModal.classList.add('active');
+                overlay.classList.add('active');
+                
+                document.querySelector('.option-container2').classList.remove('expanded');
+                document.querySelector('.option-container3').classList.remove('expanded');
+            });
+
+            closeGallery.addEventListener('click', function() {
+                galleryModal.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+
+            overlay.addEventListener('click', function() {
+                galleryModal.classList.remove('active');
+                this.classList.remove('active');
+            });
+
+            // Optional: Click-to-flip instead of hover
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('flipped');
+                });
+            });
+
+            // Optional: Auto-scroll to top when opening gallery
+            const galleryGrid = document.querySelector('.gallery-grid');
+            
+            galleryOption.addEventListener('click', function() {
+                galleryGrid.scrollTo(0, 0); // Reset scroll position
+            });
+
+             // Game variables
+            let hasFlippedCard = false;
+            let lockBoard = false;
+            let firstCard, secondCard;
+            let moves = 0;
+            let pairsFound = 0;
+            const totalPairs = 6;
+
+            // Emoji pairs for matching
+            const emojis = ['❤️', '🌟', '✨', '😊', '💕', '🥰'];
+            const cards = [...emojis, ...emojis]; // Duplicate for pairs
+
+            // Game initialization
+            function initGame() {
+                moves = 0;
+                pairsFound = 0;
+                updateStats();
+                
+                const memoryGrid = document.querySelector('.memory-grid');
+                memoryGrid.innerHTML = '';
+                
+                // Shuffle cards
+                shuffleCards();
+                
+                // Create card elements
+                cards.forEach(emoji => {
+                    const card = document.createElement('div');
+                    card.classList.add('memory-card');
+                    
+                    const front = document.createElement('div');
+                    front.classList.add('memory-card-front');
+                    front.textContent = emoji;
+                    
+                    const back = document.createElement('div');
+                    back.classList.add('memory-card-back');
+                    
+                    card.appendChild(front);
+                    card.appendChild(back);
+                    card.addEventListener('click', flipCard);
+                    
+                    memoryGrid.appendChild(card);
+                });
+            }
+
+            // Shuffle cards using Fisher-Yates algorithm
+            function shuffleCards() {
+                for (let i = cards.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [cards[i], cards[j]] = [cards[j], cards[i]];
+                }
+            }
+
+            // Flip card function
+            function flipCard() {
+                if (lockBoard) return;
+                if (this === firstCard) return;
+                if (this.classList.contains('matched')) return;
+                
+                this.classList.add('flipped');
+                
+                if (!hasFlippedCard) {
+                    // First click
+                    hasFlippedCard = true;
+                    firstCard = this;
+                    return;
+                }
+                
+                // Second click
+                secondCard = this;
+                moves++;
+                updateStats();
+                checkForMatch();
+            }
+
+            // Check for matching cards
+            function checkForMatch() {
+                const isMatch = firstCard.querySelector('.memory-card-front').textContent === 
+                               secondCard.querySelector('.memory-card-front').textContent;
+                
+                if (isMatch) {
+                    disableCards();
+                    pairsFound++;
+                    updateStats();
+                    
+                    if (pairsFound === totalPairs) {
+                        setTimeout(() => {
+                           alert(`You won in ${moves} moves!\nThank you for your patience.\nYour moves show how patient you are towards me❤️`);
+                        }, 500);
+                    }
+                } else {
+                    unflipCards();
+                }
+            }
+
+            function disableCards() {
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                resetBoard();
+            }
+
+            function unflipCards() {
+                lockBoard = true;
+                
+                setTimeout(() => {
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    resetBoard();
+                }, 1000);
+            }
+
+            function resetBoard() {
+                [hasFlippedCard, lockBoard] = [false, false];
+                [firstCard, secondCard] = [null, null];
+            }
+
+            function updateStats() {
+                document.querySelector('.moves').textContent = `Moves: ${moves}`;
+                document.querySelector('.pairs').textContent = `Pairs: ${pairsFound}/${totalPairs}`;
+            }
+
+            // Game toggle functionality
+            const playOption = document.querySelector('.option-container2');
+            const gameModal = document.querySelector('.game-modal');
+            const closeGame = document.querySelector('.close-game');
+
+            playOption.addEventListener('click', function() {
+                gameModal.classList.add('active');
+                overlay.classList.add('active');
+                initGame();
+                
+                // Collapse other options if needed
+                document.querySelector('.option-container1').classList.remove('expanded');
+                document.querySelector('.option-container3').classList.remove('expanded');
+            });
+
+            closeGame.addEventListener('click', function() {
+                gameModal.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+
+            overlay.addEventListener('click', function() {
+                gameModal.classList.remove('active');
+                this.classList.remove('active');
+            });
+
+            // Message modal functionality - simplified
+            const messageOption = document.querySelector('.option-container3');
+            const messageModal = document.querySelector('.message-modal');
+            const closeMessage = document.querySelector('.close-message');
+
+            messageOption.addEventListener('click', function() {
+                messageModal.classList.add('active');
+                document.querySelector('.overlay').classList.add('active');
+                
+                // Collapse other options
+                document.querySelector('.option-container1').classList.remove('expanded');
+                document.querySelector('.option-container2').classList.remove('expanded');
+                
+                // Play music if implemented
+                if (typeof messageMusic !== 'undefined') {
+                    messageMusic.currentTime = 0;
+                    messageMusic.play().catch(e => console.log("Music error:", e));
+                }
+            });
+
+            closeMessage.addEventListener('click', function() {
+                messageModal.classList.remove('active');
+                document.querySelector('.overlay').classList.remove('active');
+            });
+
+            // Exit Button Functionality
+            const exitButton = document.querySelector('.exit-button');
+            const loveMessage = document.querySelector('.love-message');
+
+            exitButton.addEventListener('click', function() {
+                // Show love message
+                loveMessage.style.display = 'flex';
+                
+                // Create heart animations
+                const heartCount = 100;
+                const container = document.querySelector('body');
+                
+                for (let i = 0; i < heartCount; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '❤️';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+                        heart.style.animationDelay = Math.random() * 2 + 's';
+                        loveMessage.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 5000);
+                    }, i * 600);
+                }
+                
+                // Close browser after 1 minute
+                setTimeout(() => {
+                    window.close();
+                }, 20000);
+            });
+        });
+    </script>
+</html>

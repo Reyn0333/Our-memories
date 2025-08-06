@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Made this for you</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            position: relative;
+        }
+
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: url('images/intro-bg.jpg') no-repeat center bottom;
+            background-size: cover;
+            overflow: hidden;
+        }
+
+        /* Your exact pixel box styling - unchanged */
+        .intro-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ff97bf;
+            border: 20px solid #fcfcfc;
+            width: 400px;
+            height: 400px;
+            z-index: 20;
+            box-shadow: 
+                8px 8px 0 rgba(0,0,0,0.2),
+                inset 0 0 0 4px #ffcce0,
+                inset 0 0 0 8px #ff97bf;
+            image-rendering: pixelated;
+        }
+
+        /* Pixel corners */
+        .intro-content::before,
+        .intro-content::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+        }
+        .intro-content::before {
+            top: -8px;
+            left: -8px;
+        }
+        .intro-content::after {
+            bottom: -8px;
+            right: -8px;
+        }
+
+        .hearts-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .heart {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            background-image: url('images/falling-heart.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            animation: falling linear infinite;
+        }
+
+        @keyframes falling {
+            0% {
+                transform: translateY(-10%) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Pixel corners - enterBtn*/
+        .enterBtn::before,
+        .enterBtn::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ff97bf;
+        }
+        .enterBtn::before {
+            top: -5px;
+            left: -5px;
+        }
+        .enterBtn::after {
+            bottom: -5px;
+            right: -5px;
+        }
+
+        /* Pixel corners - exitBtn*/
+        .exitBtn::before,
+        .exitBtn::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ff97bf;
+        }
+        .exitBtn::before {
+            top: -5px;
+            left: -5px;
+        }
+        .exitBtn::after {
+            bottom: -5px;
+            right: -5px;
+        }
+
+        .proceed-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #d54a80;
+            color: white;
+            border: 3px solid #90224c;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Intro Page -->
+    <div id="intro">
+        <div class="hearts-container">
+            <!-- Hearts will be dynamically created here -->
+        </div>
+        <div class="intro-content">
+
+            <img src="images/cat.png"
+            style="position: absolute;
+            width: 50%;
+            height: 50%;
+            border: 2px solid black;
+            border-radius: 100px;
+            left: 25%;
+            top: 10%;">
+
+            <!-- Enter Button -->
+            <button class="enterBtn"
+            style="width: 30%;
+            height: 40px;
+            position: absolute;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #d54a80;
+            color: white;
+            border: 5px solid rgb(255, 255, 255);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            text-align: center;
+            color: #fff;
+            text-shadow: 2px 2px 0 #000;">Enter</button>
+
+            <!-- Exit Button -->
+            <button class="exitBtn"
+            style="width: 30%;
+            height: 40px;
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #d54a80;
+            color: white;
+            border: 5px solid rgb(255, 255, 255);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            text-align: center;
+            color: #fff;
+            text-shadow: 2px 2px 0 #000;">Exit</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.hearts-container');
+            const heartCount = 50;
+            const enterBtn = document.querySelector('.enterBtn');
+            const exitBtn = document.querySelector('.exitBtn');
+            let messageBox = null;
+            let messageBox2 = null;
+            
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                const startPositionX = Math.random() * 100;
+                heart.style.left = `${startPositionX}vw`;
+                
+                const duration = 3 + Math.random() * 5;
+                heart.style.animationDuration = `${duration}s`;
+                
+                const delay = Math.random() * 5;
+                heart.style.animationDelay = `${delay}s`;
+                
+                const size = 20 + Math.random() * 30;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                container.appendChild(heart);
+                
+                heart.addEventListener('animationend', function() {
+                    heart.remove();
+                    createHeart();
+                });
+            }
+            
+            for (let i = 0; i < heartCount; i++) {
+                createHeart();
+            }
+
+            // Exit button show message
+            function showMessageBox(message) {
+                if (messageBox) return;
+                
+                exitBtn.disabled = true;
+                enterBtn.disabled = true;
+                exitBtn.style.opacity = '0.5';
+                enterBtn.style.opacity = '0.5';
+
+                messageBox = document.createElement('div');
+                messageBox.style.position = 'fixed';
+                messageBox.style.top = '40%';
+                messageBox.style.left = '30%';
+                messageBox.style.transform = 'translate(-50%, -50%)';
+                messageBox.style.backgroundColor = 'white';
+                messageBox.style.border = '15px solid #821D30';
+                messageBox.style.padding = '30px';
+                messageBox.style.zIndex = '100';
+                messageBox.style.textAlign = 'center';
+                messageBox.style.fontFamily = '"Press Start 2P", cursive';
+                messageBox.style.fontSize = '16px';
+                messageBox.style.color = 'black';
+                messageBox.style.transition = 'all 0.3s ease';
+                
+                const messageText = document.createElement('p');
+                messageText.textContent = message;
+                messageBox.appendChild(messageText);
+                
+                const messageImage = document.createElement('img');
+                messageImage.src = 'images/nagtatampong-pusa.png';
+                messageImage.style.width = '250px';
+                messageImage.style.height = '250px';
+                messageImage.style.marginTop = '5px';
+                messageImage.style.imageRendering = 'pixelated';
+                messageBox.appendChild(messageImage);
+                
+                const closeBtn = document.createElement('button');
+                closeBtn.textContent = 'OK';
+                closeBtn.style.marginTop = '15px';
+                closeBtn.style.padding = '5px 15px';
+                closeBtn.style.backgroundColor = '#d54a80';
+                closeBtn.style.color = 'white';
+                closeBtn.style.border = '3px solid #821D30';
+                closeBtn.style.fontFamily = '"Press Start 2P", cursive';
+                closeBtn.style.fontSize = '10px';
+                closeBtn.style.cursor = 'pointer';
+                
+                function moveMessageBox() {
+                    const randomX = Math.random() * 50 + 10;
+                    const randomY = Math.random() * 50 + 10;
+                    messageBox.style.left = `${randomX}%`;
+                    messageBox.style.top = `${randomY}%`;
+                    messageBox.style.transform = 'translate(-50%, -50%)';
+                }
+                
+                closeBtn.addEventListener('click', moveMessageBox);
+
+                messageBox.addEventListener('dblclick', function() {
+                    document.body.removeChild(messageBox);
+                    messageBox = null;
+                    exitBtn.disabled = false;
+                    enterBtn.disabled = false;
+                    exitBtn.style.opacity = '1';
+                    enterBtn.style.opacity = '1';
+                });
+                
+                messageBox.appendChild(closeBtn);
+                document.body.appendChild(messageBox);
+                
+                messageBox.addEventListener('click', function(e) {
+                    if (e.target === messageBox) {
+                        moveMessageBox();
+                    }
+                });
+            }
+
+            exitBtn.addEventListener('click', function() {
+                showMessageBox('Di mo na ako Love');
+            });
+
+            // Enter button show message
+            function showMessageBox2(message) {
+                if (messageBox2) return;
+
+                exitBtn.disabled = true;
+                enterBtn.disabled = true;
+                exitBtn.style.opacity = '0.5';
+                enterBtn.style.opacity = '0.5';
+
+                messageBox2 = document.createElement('div');
+                // Pixel-style container
+                messageBox2.style.position = 'fixed';
+                messageBox2.style.top = '50%';
+                messageBox2.style.left = '50%';
+                messageBox2.style.transform = 'translate(-50%, -50%)';
+                messageBox2.style.backgroundColor = '#ff97bf';
+                messageBox2.style.border = '8px solid #821D30';
+                messageBox2.style.padding = '16px';
+                messageBox2.style.zIndex = '100';
+                messageBox2.style.textAlign = 'center';
+                messageBox2.style.fontFamily = '"Press Start 2P", cursive';
+                messageBox2.style.fontSize = '15px';
+                messageBox2.style.color = 'black';
+                messageBox2.style.boxShadow = '8px 8px 0 rgba(0,0,0,0.2)';
+                messageBox2.style.transition = 'all 0.3s ease';
+
+                // Add content
+                const content = document.createElement('div');
+                content.style.border = '4px solid #ffcce0';
+                content.style.padding = '16px';
+                content.style.backgroundColor = '#fff9fc';
+                messageBox2.appendChild(content);
+
+                // Add message text
+                const messageText = document.createElement('p');
+                messageText.textContent = message;
+                messageText.style.margin = '8px 0';
+                messageText.style.lineHeight = '1.5';
+                content.appendChild(messageText);
+
+                // Add proceed button
+                const proceedBtn = document.createElement('button');
+                proceedBtn.className = 'proceed-btn';
+                proceedBtn.textContent = 'Proceed';
+                proceedBtn.addEventListener('click', function() {
+                    window.location.href = "options.html"; // Change to your actual page
+                });
+                content.appendChild(proceedBtn);
+
+                // Close functionality
+                messageBox2.addEventListener('dblclick', function() {
+                    document.body.removeChild(messageBox2);
+                    messageBox2 = null;
+                    exitBtn.disabled = false;
+                    enterBtn.disabled = false;
+                    exitBtn.style.opacity = '1';
+                    enterBtn.style.opacity = '1';
+                });
+
+                document.body.appendChild(messageBox2);
+            }
+
+            enterBtn.addEventListener('click', function() {
+                showMessageBox2('Yeyyy! Wag mo i judge gawa ko ha... Proceed na hihi');
+            });
+        });
+    </script>
+</body>
+</html>
